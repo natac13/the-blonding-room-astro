@@ -67,11 +67,8 @@ IAM Roles Anywhere console.
 
 ## One-time setup (Sean)
 
-After the first release that includes `infra/agent-readonly.ts`:
-
-1. In Claude, open the project settings, then **Cloud environment**, then
-   the gear beside this project's environment. Add four environment
-   variables: `AWS_AGENT_CERT` and `AWS_AGENT_KEY` from the certificate
-   file, and `AWS_AGENT_TRUST_ANCHOR_ARN` and `AWS_AGENT_PROFILE_ARN` from
-   the release's deploy output (`agentTrustAnchorArn`, `agentProfileArn`).
-2. Start a new agent session and ask it to run `scripts/aws-agent.sh check`.
+Done 2026-12-12: v1.1.0 deployed the role, and the cloud environment
+**The Blonding Room** holds `AWS_AGENT_CERT` and `AWS_AGENT_KEY`. The trust
+anchor and profile ARNs are in `scripts/aws-agent.sh`. If either is ever
+replaced, update them there (or override with `AWS_AGENT_TRUST_ANCHOR_ARN`
+and `AWS_AGENT_PROFILE_ARN`).
