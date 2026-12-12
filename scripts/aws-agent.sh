@@ -14,9 +14,10 @@ APP=the-blonding-room
 PROFILE=tbr-agent
 REGION=us-east-1
 ROLE_NAME=$APP-agent-readonly
-# From the production deploy's outputs (infra/agent-readonly.ts). Not secret.
-TRUST_ANCHOR_ARN=${AWS_AGENT_TRUST_ANCHOR_ARN:-}
-PROFILE_ARN=${AWS_AGENT_PROFILE_ARN:-}
+# From the v1.1.0 production deploy's outputs (infra/agent-readonly.ts). Not
+# secret. They change only if the trust anchor or profile is replaced.
+TRUST_ANCHOR_ARN=${AWS_AGENT_TRUST_ANCHOR_ARN:-arn:aws:rolesanywhere:us-east-1:771992926532:trust-anchor/dc1545ad-8d61-49bc-8a8e-6ca0d59a38ed}
+PROFILE_ARN=${AWS_AGENT_PROFILE_ARN:-arn:aws:rolesanywhere:us-east-1:771992926532:profile/d7f3fd24-1306-48b8-afad-8f06645e47ef}
 ROLE_ARN=arn:aws:iam::771992926532:role/$ROLE_NAME
 HELPER_VERSION=1.7.0
 HELPER_SHA256=e932f029b73f97523c1dea2e78e9543d9e2753c387c4c46e77be8c1d9424db0f
