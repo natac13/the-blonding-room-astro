@@ -5,7 +5,6 @@ Website for [The Blonding Room](https://theblondingroom.ca), a hair salon in Arv
 ## Tech Stack
 
 - [Astro](https://astro.build) (static output)
-- [React](https://react.dev) (interactive components)
 - [Tailwind CSS](https://tailwindcss.com) v4
 - [PhotoSwipe](https://photoswipe.com) (image lightbox)
 - [SST](https://sst.dev) `StaticSite` on AWS (S3 + CloudFront, Route 53 DNS)
@@ -78,7 +77,7 @@ is retained on removal and owns the Route 53 zone and GitHub OIDC provider.
 ```
 src/
   assets/          # Images (optimized at build time)
-  components/      # Astro & React components
+  components/      # Astro components
   content/staff/   # Staff profile content collection
   data/            # Static data (services, about, client profile)
   layouts/         # Page layouts with SEO meta tags & schema

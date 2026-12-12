@@ -54,6 +54,10 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # SEO tests read the built HTML in dist/, so they run after the build.
+      - name: Test
+        run: pnpm test
+
   typecheck:
     name: TypeScript
     runs-on: ubuntu-latest
