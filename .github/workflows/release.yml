@@ -49,11 +49,11 @@ jobs:
       - name: Validate
         run: pnpm astro sync && pnpm validate
 
-      # .sst/platform (sst's own node_modules, ~490 MB) takes ~35s to install
-      # and dedupe, but depends only on the sst version and sst.config.ts.
-      # On a cache hit, skip both: `sst deploy` fetches its own binaries and
-      # leaves the cached, deduped node_modules alone (`sst install` would undo
-      # the dedupe).
+      # .sst/platform (sst's own node_modules, ~490 MB) and ~/.config/sst
+      # (its bun and pulumi binaries) take ~35s to install and dedupe, but
+      # depend only on the sst version and sst.config.ts. On a cache hit, skip
+      # both steps: `sst deploy` leaves the cached, deduped node_modules alone
+      # (`sst install` would undo the dedupe).
       - name: Get SST version
         id: sst
         run: echo "version=$(node -p "require('./node_modules/sst/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -62,8 +62,10 @@ jobs:
         id: sst-cache
         uses: actions/cache@v4
         with:
-          path: .sst/platform
-          key: sst-platform-${{ runner.os }}-${{ steps.sst.outputs.version }}-${{ hashFiles('sst.config.ts') }}
+          path: |
+            .sst/platform
+            ~/.config/sst
+          key: sst-${{ runner.os }}-${{ steps.sst.outputs.version }}-${{ hashFiles('sst.config.ts') }}
 
       - name: Setup SST
         if: steps.sst-cache.outputs.cache-hit != 'true'
