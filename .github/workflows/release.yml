@@ -49,10 +49,31 @@ jobs:
       - name: Validate
         run: pnpm astro sync && pnpm validate
 
+      # .sst/platform (sst's own node_modules, ~490 MB) takes ~35s to install
+      # and dedupe, but depends only on the sst version and sst.config.ts.
+      # On a cache hit, skip both: `sst deploy` fetches its own binaries and
+      # leaves the cached, deduped node_modules alone (`sst install` would undo
+      # the dedupe).
+      - name: Get SST version
+        id: sst
+        run: echo "version=$(node -p "require('./node_modules/sst/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache SST platform
+        id: sst-cache
+        uses: actions/cache@v4
+        with:
+          path: .sst/platform
+          key: sst-platform-${{ runner.os }}-${{ steps.sst.outputs.version }}-${{ hashFiles('sst.config.ts') }}
+
       - name: Setup SST
+        if: steps.sst-cache.outputs.cache-hit != 'true'
         run: pnpm sst install
 
+      # A fresh .sst/platform install can carry duplicated protobuf/grpc deps
+      # that break Pulumi RPC ("b.Va is not a function"). Dedupe first.
+      # Still needed with sst 4.17.2: a fresh install has two @grpc/grpc-js.
       - name: Dedupe SST platform deps
+        if: steps.sst-cache.outputs.cache-hit != 'true'
         run: npm dedupe
         working-directory: .sst/platform
 
