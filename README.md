@@ -28,6 +28,9 @@ region = us-east-1
 
 Then log in with `pnpm aws:sso`.
 
+Agents in Claude cloud sessions get read-only access instead, through IAM
+Roles Anywhere: see [docs/agent-aws-access.md](docs/agent-aws-access.md).
+
 ## Getting Started
 
 ```bash
@@ -84,5 +87,7 @@ src/
   pages/           # Routes (homepage + staff pages)
   styles/          # Global CSS
 public/            # Static assets (favicon, robots.txt)
-infra/             # SST infrastructure (site, DNS, GitHub OIDC)
+infra/             # SST infrastructure (site, DNS, GitHub OIDC, agent read-only role)
+scripts/           # Agent AWS access and certificate rotation
+docs/              # Runbooks
 ```
