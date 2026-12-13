@@ -2,7 +2,7 @@
   "name": "the-blonding-room-astro",
   "type": "module",
   "version": "0.0.1",
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "aws:sso": "aws sso login --sso-session=the-blonding-room",
     "dev": "sst dev",
@@ -18,29 +18,27 @@
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "validate": "run-p format:check lint typecheck"
+    "validate": "pnpm run --parallel --aggregate-output \"/^(format:check|lint|typecheck)$/\""
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.8",
-    "@astrojs/sitemap": "^3.7.2",
-    "@fontsource/montserrat": "^5.0.16",
-    "@fontsource/parisienne": "^5.0.8",
-    "@iconify-json/lucide": "^1.2.100",
-    "@tailwindcss/vite": "^4.2.2",
-    "astro": "^6.1.1",
-    "astro-icon": "^1.1.5",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/parisienne": "^5.3.1",
+    "@iconify-json/lucide": "^1.2.165",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "astro-icon": "^1.2.0",
     "embla-carousel": "^8.6.0",
     "photoswipe": "^5.4.4",
-    "sharp": "^0.33.1",
-    "tailwindcss": "^4.2.2",
-    "typescript": "^6.0.2"
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
-    "@types/node": "^20.10.5",
-    "npm-run-all": "^4.1.5",
-    "oxfmt": "^0.42.0",
-    "oxlint": "^1.57.0",
-    "sst": "4.17.1",
-    "vitest": "^4.1.2"
+    "@types/node": "^24.19.5",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "sst": "4.17.2",
+    "vitest": "^5.1.2"
   }
 }

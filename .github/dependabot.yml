@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # One grouped PR a month for npm packages. Majors get their own group so a
+  # breaking upgrade never blocks the routine minor/patch bumps.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+      major:
+        update-types: [major]
+    ignore:
+      # Matches the Node major in .nvmrc; bump both together by hand.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

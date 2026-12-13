@@ -101,7 +101,11 @@ const imageAlt = imageAltProp || 'The Blonding Room team in the salon'
 
     <!-- /SEO -->
     <Schema />
-    <Font cssVariable="--font-montserrat" preload />
+    <!-- Preload only the body weight (font-light); other weights load on demand. -->
+    <Font
+      cssVariable="--font-montserrat"
+      preload={[{ weight: 300, style: 'normal' }]}
+    />
     <Font cssVariable="--font-parisienne" preload />
     <ClientRouter />
     <!-- Marks JS as available so JS-only start states (e.g. [data-animate]) never

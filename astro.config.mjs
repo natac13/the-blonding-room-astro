@@ -13,14 +13,14 @@ export default defineConfig({
   output: 'static',
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.npm({ remote: false }),
       name: 'Montserrat',
       cssVariable: '--font-montserrat',
       weights: [200, 300, 400, 500, 600, 700],
       styles: ['normal', 'italic'],
     },
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.npm({ remote: false }),
       name: 'Parisienne',
       cssVariable: '--font-parisienne',
       weights: [400],
