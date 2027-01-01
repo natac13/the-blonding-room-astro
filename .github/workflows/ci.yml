@@ -135,7 +135,7 @@ jobs:
 
       - name: Cache SST platform
         id: sst-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .sst/platform
