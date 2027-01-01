@@ -189,11 +189,11 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@fontsource/montserrat':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/parisienne':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@iconify-json/lucide':
         specifier: ^1.2.165
         version: 1.2.165
@@ -519,11 +519,11 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource/montserrat@5.3.1':
-    resolution: {integrity: sha512-VdIu3cnNYsyqT7MNt6IV9vLdSjFnoI+ZoZwSoY6Rs28fWKsd9kZ76JcwE2i9ONC98Tkadvrhjy838WMnGa+NwQ==}
+  '@fontsource/montserrat@6.0.1':
+    resolution: {integrity: sha512-CpTUINe2M5NeKirAbKJR4mhifERsJ9x4GEfiprjjDWmMPvL+P7og0c12e0qyhs4+7+Gl+XzXLq900/Pc1b+x5w==}
 
-  '@fontsource/parisienne@5.3.1':
-    resolution: {integrity: sha512-lm7z2NgPRtfe0N9MqkNQ76kGYuDq00EX3nwshHtevJ0e0IQGh1sxWDzx95RVMPrfp9Wn6Mob1xf71DQidcSj0w==}
+  '@fontsource/parisienne@6.0.0':
+    resolution: {integrity: sha512-1uxiXxwqSz4LfgSggmVanakcId2m5g+srcK+gh3L66u7a2NDVkp5Y2pS0ODqJW+C4B+l1mjRaErqbfb/knY2LQ==}
 
   '@iconify-json/lucide@1.2.165':
     resolution: {integrity: sha512-S0nKm59gQlAkDFmda2PTUMWJG+QytmeEUULwhlGKTCxdm4Q8S9/bnNN9GF26GR253h/u5RUEWaYkR0WclW3AcA==}
@@ -2706,9 +2706,9 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource/montserrat@5.3.1': {}
+  '@fontsource/montserrat@6.0.1': {}
 
-  '@fontsource/parisienne@5.3.1': {}
+  '@fontsource/parisienne@6.0.0': {}
 
   '@iconify-json/lucide@1.2.165':
     dependencies:
